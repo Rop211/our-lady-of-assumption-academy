@@ -1,0 +1,55 @@
+﻿# Large Images
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tiff
+*.webp
+*.ico
+
+# Uploads
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Images
+static/images/*
+!static/images/.gitkeep
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+instance/*.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+.venv/
+dist/
+build/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+logs/
