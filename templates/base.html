@@ -15,20 +15,260 @@
     <style>
         /* ===== BASE ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; padding-top: 76px; overflow-x: hidden; background: #f8f9fa; }
+        body { font-family: 'Inter', sans-serif; padding-top: 80px; overflow-x: hidden; background: #f8f9fa; }
         
-        /* ===== NAVBAR ===== */
-        .navbar { box-shadow: 0 2px 15px rgba(0,0,0,0.08); background: white !important; }
-        .navbar-brand { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px; color: #1a237e !important; }
-        .navbar-brand span { background: #0d47a1; color: white; padding: 6px 10px; border-radius: 8px; margin-right: 8px; }
-        .nav-link { font-weight: 500; color: #333 !important; margin: 0 6px; transition: color 0.3s; position: relative; }
-        .nav-link:hover { color: #0d47a1 !important; }
-        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #0d47a1; transition: width 0.3s; }
-        .nav-link:hover::after { width: 100%; }
-        .nav-link.active { color: #0d47a1 !important; }
-        .nav-link.active::after { width: 100%; }
+        /* ===== CUSTOM HEADER ===== */
+        .custom-header {
+            background: linear-gradient(135deg, #1a237e, #0d47a1);
+            padding: 10px 0;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 4px solid #f9a825;
+            transition: all 0.3s ease;
+        }
+        .custom-header.scrolled {
+            padding: 6px 0;
+            background: linear-gradient(135deg, #0d1a5e, #0a3a8a);
+        }
+        .custom-header .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        .custom-header .logo-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f9a825;
+            box-shadow: 0 0 25px rgba(249, 168, 37, 0.3);
+            transition: all 0.3s ease;
+            background: #1a237e;
+        }
+        .custom-header .logo-img:hover {
+            transform: scale(1.08) rotate(-5deg);
+            box-shadow: 0 0 35px rgba(249, 168, 37, 0.5);
+        }
+        .custom-header .logo-text {
+            color: white;
+            line-height: 1.2;
+        }
+        .custom-header .logo-text .school-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .custom-header .logo-text .school-name .olaa {
+            background: #f9a825;
+            color: #1a237e;
+            padding: 2px 10px;
+            border-radius: 6px;
+            margin-right: 5px;
+            font-size: 1.1rem;
+        }
+        .custom-header .logo-text .school-name .highlight {
+            color: #f9a825;
+        }
+        .custom-header .logo-text .school-name .divider {
+            color: rgba(255,255,255,0.3);
+            margin: 0 5px;
+        }
+        .custom-header .logo-text .school-motto {
+            font-size: 0.7rem;
+            opacity: 0.85;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #f9a825;
+        }
+        .custom-header .logo-text .school-motto i {
+            color: #f9a825;
+            margin: 0 3px;
+        }
+        .custom-header .logo-text .school-motto .cross-icon {
+            color: #f9a825;
+            font-size: 0.6rem;
+        }
         
-        /* ===== BUTTONS ===== */
+        /* ===== NAV LINKS ===== */
+        .custom-header .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .custom-header .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            padding: 8px 14px;
+            border-radius: 8px;
+            position: relative;
+        }
+        .custom-header .nav-links a:hover {
+            color: #f9a825;
+            background: rgba(249, 168, 37, 0.1);
+        }
+        .custom-header .nav-links a.active {
+            color: #f9a825;
+            background: rgba(249, 168, 37, 0.15);
+        }
+        .custom-header .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: #f9a825;
+            border-radius: 2px;
+        }
+        .custom-header .nav-links .btn-nav-apply {
+            background: #f9a825;
+            color: #1a237e;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .custom-header .nav-links .btn-nav-apply:hover {
+            background: #f57f17;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(249, 168, 37, 0.4);
+        }
+        .custom-header .nav-links .btn-nav-apply i {
+            margin-right: 6px;
+        }
+        
+        /* ===== DROPDOWN ===== */
+        .custom-header .dropdown-toggle {
+            color: rgba(255,255,255,0.85) !important;
+        }
+        .custom-header .dropdown-toggle:hover {
+            color: #f9a825 !important;
+        }
+        .custom-header .dropdown-menu {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 8px;
+            margin-top: 8px;
+            background: white;
+        }
+        .custom-header .dropdown-item {
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-weight: 500;
+            color: #333;
+            transition: all 0.2s;
+        }
+        .custom-header .dropdown-item:hover {
+            background: #f0f4ff;
+            color: #0d47a1;
+        }
+        .custom-header .dropdown-item i {
+            width: 22px;
+            margin-right: 10px;
+        }
+        .custom-header .dropdown-divider {
+            margin: 6px 0;
+        }
+        
+        /* ===== MOBILE TOGGLE ===== */
+        .custom-header .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .custom-header .mobile-toggle:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .custom-header .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, #1a237e, #0d47a1);
+                padding: 20px;
+                border-bottom: 4px solid #f9a825;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+                gap: 5px;
+            }
+            .custom-header .nav-links.active {
+                display: flex;
+            }
+            .custom-header .nav-links a {
+                padding: 12px 20px;
+                width: 100%;
+                border-radius: 8px;
+            }
+            .custom-header .nav-links a.active::after {
+                display: none;
+            }
+            .custom-header .nav-links .btn-nav-apply {
+                text-align: center;
+                margin-top: 5px;
+            }
+            .custom-header .mobile-toggle {
+                display: block;
+            }
+            .custom-header .logo-text .school-name {
+                font-size: 1.1rem;
+            }
+            .custom-header .logo-text .school-motto {
+                font-size: 0.6rem;
+                letter-spacing: 1px;
+            }
+            .custom-header .logo-img {
+                width: 45px;
+                height: 45px;
+            }
+            .custom-header .logo-text .school-name .olaa {
+                font-size: 0.9rem;
+                padding: 1px 8px;
+            }
+        }
+        @media (max-width: 576px) {
+            .custom-header .logo-text .school-name {
+                font-size: 0.85rem;
+            }
+            .custom-header .logo-text .school-motto {
+                font-size: 0.5rem;
+                letter-spacing: 0.5px;
+            }
+            .custom-header .logo-img {
+                width: 38px;
+                height: 38px;
+            }
+            .custom-header .logo-text .school-name .olaa {
+                font-size: 0.7rem;
+                padding: 1px 6px;
+            }
+            body { padding-top: 70px; }
+        }
+        
+        /* ===== EXISTING STYLES RETAINED ===== */
         .btn { border-radius: 30px; padding: 10px 28px; font-weight: 600; transition: all 0.3s; }
         .btn-primary { background: #0d47a1; border: none; }
         .btn-primary:hover { background: #0a3a8a; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(13,71,161,0.3); }
@@ -42,57 +282,41 @@
         .btn-outline-success { border: 2px solid #2e7d32; color: #2e7d32; }
         .btn-outline-success:hover { background: #2e7d32; color: white; }
         
-        /* ===== DROPDOWN ===== */
-        .dropdown-menu { border: none; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); padding: 8px; }
-        .dropdown-item { border-radius: 8px; padding: 8px 16px; font-weight: 500; }
-        .dropdown-item:hover { background: #f0f4ff; color: #0d47a1; }
-        .dropdown-item i { width: 20px; }
-        
-        /* ===== CARDS ===== */
         .card { border: none; border-radius: 16px; transition: transform 0.3s, box-shadow 0.3s; background: white; }
         .card:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(0,0,0,0.1) !important; }
         
-        /* ===== FORMS ===== */
         .form-control, .form-select { border-radius: 10px; padding: 12px 16px; border: 2px solid #e0e0e0; transition: border-color 0.3s; }
         .form-control:focus, .form-select:focus { border-color: #0d47a1; box-shadow: 0 0 0 3px rgba(13,71,161,0.1); }
         .form-label { font-weight: 600; color: #333; }
         
-        /* ===== ICON BOXES ===== */
         .icon-box { width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: transform 0.3s; margin: 0 auto; }
         .icon-box:hover { transform: scale(1.1) rotate(5deg); }
         
-        /* ===== STATS ===== */
         .stat-item { padding: 15px; }
         .stat-item h2 { font-weight: 800; }
         
-        /* ===== GALLERY ===== */
         .gallery-item { position: relative; overflow: hidden; border-radius: 12px; cursor: pointer; }
         .gallery-item img { width: 100%; height: 250px; object-fit: cover; transition: transform 0.5s; }
         .gallery-item:hover img { transform: scale(1.05); }
         .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: white; transform: translateY(100%); transition: transform 0.3s; }
         .gallery-item:hover .gallery-overlay { transform: translateY(0); }
         
-        /* ===== ADMIN CARDS ===== */
         .admin-card { border: none; border-radius: 16px; padding: 20px; transition: transform 0.3s; }
         .admin-card:hover { transform: translateY(-5px); }
         .admin-card .stat-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
         
-        /* ===== FOOTER ===== */
         footer a { text-decoration: none; transition: color 0.3s; }
         footer a:hover { color: #f9a825 !important; }
         .social-icons a { display: inline-block; transition: transform 0.3s; font-size: 1.2rem; }
         .social-icons a:hover { transform: translateY(-3px); }
         
-        /* ===== UTILITY ===== */
         .bg-gradient-primary { background: linear-gradient(135deg, #1a237e, #0d47a1); }
         .text-shadow { text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
         .rounded-4 { border-radius: 20px; }
         .rounded-5 { border-radius: 30px; }
         
-        /* ===== ALERTS ===== */
         .alert { border-radius: 12px; border: none; }
         
-        /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             .hero-section { text-align: center; padding: 40px 0 !important; }
             .hero-section h1 { font-size: 2rem !important; }
@@ -103,59 +327,88 @@
 </head>
 <body>
 
-<!-- ========== NAVBAR ========== -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+<!-- ========== CUSTOM HEADER ========== -->
+<header class="custom-header" id="mainHeader">
     <div class="container">
-        <a class="navbar-brand" href="{{ url_for('index') }}">
-            <span>OLA</span>
-            Our Lady of Assumption Academy
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav ms-auto align-items-lg-center">
-                <li class="nav-item"><a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Home</a></li>
-                <li class="nav-item"><a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">About</a></li>
-                <li class="nav-item"><a class="nav-link {% if request.endpoint == 'programs' %}active{% endif %}" href="{{ url_for('programs') }}">Programs</a></li>
-                <li class="nav-item"><a class="nav-link {% if request.endpoint == 'gallery' %}active{% endif %}" href="{{ url_for('gallery') }}">Gallery</a></li>
-                <li class="nav-item"><a class="nav-link {% if request.endpoint == 'events' %}active{% endif %}" href="{{ url_for('events') }}">Events</a></li>
-                <li class="nav-item"><a class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">Contact</a></li>
+        <div class="d-flex justify-content-between align-items-center">
+            <!-- Logo and School Name -->
+            <a href="{{ url_for('index') }}" class="logo-wrapper">
+                <img src="{{ url_for('static', filename='images/school-logo.jpg') }}" 
+                     alt="OLAA School Logo - Our Lady of Assumption Academy" 
+                     class="logo-img"
+                     onerror="this.src='https://via.placeholder.com/55x55/1a237e/f9a825?text=OLAA'">
+                <div class="logo-text">
+                    <div class="school-name">
+                        <span class="olaa">OLAA</span>
+                        <span class="divider">|</span>
+                        Our Lady of <span class="highlight">Assumption</span>
+                    </div>
+                    <div class="school-motto">
+                        <i class="fas fa-cross cross-icon"></i>
+                        Education for Service
+                        <i class="fas fa-cross cross-icon"></i>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Navigation Links -->
+            <nav class="nav-links" id="navLinks">
+                <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">
+                    <i class="fas fa-info-circle"></i> About
+                </a>
+                <a href="{{ url_for('programs') }}" class="{% if request.endpoint == 'programs' %}active{% endif %}">
+                    <i class="fas fa-book-open"></i> Programs
+                </a>
+                <a href="{{ url_for('gallery') }}" class="{% if request.endpoint == 'gallery' %}active{% endif %}">
+                    <i class="fas fa-images"></i> Gallery
+                </a>
+                <a href="{{ url_for('events') }}" class="{% if request.endpoint == 'events' %}active{% endif %}">
+                    <i class="fas fa-calendar-alt"></i> Events
+                </a>
+                <a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">
+                    <i class="fas fa-envelope"></i> Contact
+                </a>
                 
-                <!-- LOGIN DROPDOWN -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="loginDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-sign-in-alt me-1"></i>Login
+                <!-- Login Dropdown -->
+                <div class="dropdown">
+                    <a class="dropdown-toggle" href="#" id="loginDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-sign-in-alt"></i> Login
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="loginDropdown">
                         <li>
                             <a class="dropdown-item" href="{{ url_for('admin_login') }}">
-                                <i class="fas fa-user-shield text-primary me-2"></i>Admin Login
+                                <i class="fas fa-user-shield text-primary"></i> Admin Login
                             </a>
                         </li>
                         <li>
                             <a class="dropdown-item" href="{{ url_for('parent_login') }}">
-                                <i class="fas fa-user-friends text-success me-2"></i>Parent Login
+                                <i class="fas fa-user-friends text-success"></i> Parent Login
                             </a>
                         </li>
                         <li><hr class="dropdown-divider"></li>
                         <li>
                             <a class="dropdown-item" href="{{ url_for('apply') }}">
-                                <i class="fas fa-user-plus text-warning me-2"></i>Apply Now
+                                <i class="fas fa-user-plus text-warning"></i> Apply Now
                             </a>
                         </li>
                     </ul>
-                </li>
+                </div>
                 
-                <li class="nav-item">
-                    <a class="btn btn-primary ms-2" href="{{ url_for('apply') }}">
-                        <i class="fas fa-user-plus me-1"></i>Enroll Now
-                    </a>
-                </li>
-            </ul>
+                <a href="{{ url_for('apply') }}" class="btn-nav-apply">
+                    <i class="fas fa-user-plus"></i> Enroll Now
+                </a>
+            </nav>
+            
+            <!-- Mobile Toggle Button -->
+            <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </div>
-</nav>
+</header>
 
 <!-- ========== FLASH MESSAGES ========== -->
 {% with messages = get_flashed_messages(with_categories=true) %}
@@ -181,9 +434,10 @@
         <div class="row g-4">
             <div class="col-md-4">
                 <h5 class="fw-bold mb-3">
-                    <span style="background: #0d47a1; padding: 4px 10px; border-radius: 6px; margin-right: 8px;">OLA</span>
+                    <span style="background: #f9a825; color: #1a237e; padding: 4px 12px; border-radius: 6px; margin-right: 8px;">OLAA</span>
                     Our Lady of Assumption Academy
                 </h5>
+                <p class="text-muted"><i class="fas fa-cross text-warning me-2"></i>Education for Service</p>
                 <p class="text-muted">Where every child's future begins. Quality education, caring teachers, and a safe environment for your child to grow and thrive.</p>
                 <div class="social-icons mt-3">
                     <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
@@ -206,10 +460,10 @@
             <div class="col-md-3">
                 <h6 class="fw-bold mb-3">Contact Info</h6>
                 <ul class="list-unstyled text-muted">
-                    <li class="mb-2"><i class="fas fa-map-marker-alt me-2 text-primary"></i>Nairobi, Kenya</li>
-                    <li class="mb-2"><i class="fas fa-phone me-2 text-primary"></i>+254 700 000 000</li>
-                    <li class="mb-2"><i class="fas fa-envelope me-2 text-primary"></i>info@olassumption.ac.ke</li>
-                    <li class="mb-2"><i class="fas fa-clock me-2 text-primary"></i>Mon-Fri: 7:30AM - 4:30PM</li>
+                    <li class="mb-2"><i class="fas fa-map-marker-alt me-2 text-warning"></i>Nairobi, Kenya</li>
+                    <li class="mb-2"><i class="fas fa-phone me-2 text-warning"></i>+254 700 000 000</li>
+                    <li class="mb-2"><i class="fas fa-envelope me-2 text-warning"></i>info@olassumption.ac.ke</li>
+                    <li class="mb-2"><i class="fas fa-clock me-2 text-warning"></i>Mon-Fri: 7:30AM - 4:30PM</li>
                 </ul>
             </div>
             <div class="col-md-3">
@@ -217,7 +471,7 @@
                 <p class="text-muted small">Subscribe for updates and news</p>
                 <form action="{{ url_for('subscribe') }}" method="POST" class="d-flex flex-column gap-2">
                     <input type="email" name="email" class="form-control form-control-sm" placeholder="Your email" required>
-                    <button type="submit" class="btn btn-primary btn-sm w-100">
+                    <button type="submit" class="btn btn-warning btn-sm w-100">
                         <i class="fas fa-paper-plane me-1"></i>Subscribe
                     </button>
                 </form>
@@ -231,6 +485,21 @@
 <!-- ========== SCRIPTS ========== -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+    // Mobile menu toggle
+    function toggleMenu() {
+        const nav = document.getElementById('navLinks');
+        nav.classList.toggle('active');
+    }
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(event) {
+        const nav = document.getElementById('navLinks');
+        const toggle = document.querySelector('.mobile-toggle');
+        if (nav && toggle && !nav.contains(event.target) && !toggle.contains(event.target)) {
+            nav.classList.remove('active');
+        }
+    });
+
     // Auto-dismiss alerts after 5 seconds
     document.addEventListener('DOMContentLoaded', function() {
         setTimeout(() => {
@@ -240,11 +509,13 @@
             });
         }, 2000);
         
-        // Active nav link highlight
-        const currentPath = window.location.pathname;
-        document.querySelectorAll('.nav-link').forEach(link => {
-            if (link.getAttribute('href') === currentPath) {
-                link.classList.add('active');
+        // Scroll effect for header
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
             }
         });
     });
